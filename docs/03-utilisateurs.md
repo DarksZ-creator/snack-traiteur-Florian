@@ -24,7 +24,7 @@ Ces profils et scénarios sont fictifs. Ils s'appuient sur les besoins recueilli
 
 ### 3. Mr Payet — responsable du snack
 
-- **Qui ?** Florian, 38 ans, gère seul son snack-traiteur. Son âge est fictif.
+- **Qui ?** Mr Payet, 40 ans, gère seul son snack-traiteur.
 - **Contexte :** il prépare les repas et utilise son téléphone pour gérer la carte et les commandes pendant la journée.
 - **Objectifs :** réduire les appels, consulter les commandes et activer ou désactiver rapidement les repas.
 - **Frustrations :** les interruptions à midi et le risque de proposer un plat déjà épuisé.
@@ -54,5 +54,3 @@ Scénario proposé : le retrait et la manière dont la commande est confirmée r
 | **Fait** | Elle consulte le site sur son téléphone, choisit un plat, vérifie son panier et prévoit des espèces. |
 | **Ressent** | De la hâte avant de commander, puis du soulagement si sa commande est confirmée. |
 | **Besoins et difficultés** | Une commande rapide, une disponibilité fiable, un total clair et une confirmation compréhensible. |
-
-Les pensées, paroles et émotions présentées sont des hypothèses de conception, à confronter à de vrais utilisateurs.
