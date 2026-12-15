@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Cas d'utilisation du snack-traiteur</title>
+  <desc id="desc">Le responsable gère les repas, leur disponibilité et consulte les commandes. Le client consulte la carte, gère son panier et passe commande. La commande inclut la vérification des horaires.</desc>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#343434" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1200" height="650" fill="white"/>
+  <rect x="210" y="35" width="780" height="580" rx="8" fill="none" stroke="#343434" stroke-width="2"/>
+  <text x="235" y="70" font-family="Arial, sans-serif" font-size="21" fill="#222">Application de commande du snack-traiteur</text>
+  <g stroke="#343434" stroke-width="2" fill="none">
+    <circle cx="95" cy="270" r="23"/><path d="M95 293 V365 M55 318 H135 M95 365 L65 410 M95 365 L125 410"/>
+    <circle cx="1105" cy="270" r="23"/><path d="M1105 293 V365 M1065 318 H1145 M1105 365 L1075 410 M1105 365 L1135 410"/>
+    <path d="M135 305 L270 160 M135 320 L270 275 M135 335 L270 390"/>
+    <path d="M1065 305 L930 160 M1065 320 L930 275 M1065 335 L930 390"/>
+  </g>
+  <g fill="#fafafa" stroke="#343434" stroke-width="2">
+    <ellipse cx="405" cy="160" rx="155" ry="44"/><ellipse cx="405" cy="275" rx="155" ry="44"/><ellipse cx="405" cy="390" rx="155" ry="44"/>
+    <ellipse cx="795" cy="160" rx="155" ry="44"/><ellipse cx="795" cy="275" rx="155" ry="44"/><ellipse cx="795" cy="390" rx="155" ry="44"/><ellipse cx="795" cy="530" rx="155" ry="44"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" fill="#222" font-size="18">
+    <text x="95" y="450"><tspan x="95">Responsable</tspan><tspan x="95" dy="23">du snack</tspan></text>
+    <text x="1105" y="450">Client</text>
+    <text x="405" y="153"><tspan x="405">Consulter les</tspan><tspan x="405" dy="22">commandes reçues</tspan></text>
+    <text x="405" y="268"><tspan x="405">Gérer les fiches repas</tspan><tspan x="405" dy="22">et leurs photos</tspan></text>
+    <text x="405" y="383"><tspan x="405">Activer ou désactiver</tspan><tspan x="405" dy="22">un repas</tspan></text>
+    <text x="795" y="142"><tspan x="795">Consulter les repas,</tspan><tspan x="795" dy="22">photos, prix et</tspan><tspan x="795" dy="22">allergènes</tspan></text>
+    <text x="795" y="281">Gérer son panier</text>
+    <text x="795" y="396">Passer une commande</text>
+    <text x="795" y="523"><tspan x="795">Vérifier les horaires</tspan><tspan x="795" dy="22">de commande</tspan></text>
+    <text x="865" y="468" font-size="16">« include »</text>
+  </g>
+  <path d="M795 434 V485" fill="none" stroke="#343434" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fleche)"/>
+</svg>
