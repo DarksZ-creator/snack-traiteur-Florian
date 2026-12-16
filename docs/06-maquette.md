@@ -1,5 +1,9 @@
 # Maquette Penpot
 
+## Wireframe
+
+![Wireframe du snack-traiteur](wireframe%20snack.png)
+
 ## Prototype interactif
 
 La maquette présente les interfaces prévues pour l'application du snack-traiteur. Elle est consultable en ligne sur Penpot :
