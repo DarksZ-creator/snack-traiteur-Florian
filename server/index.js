@@ -199,8 +199,9 @@ app.put("/api/meals/:id", guard, async (req, res, next) => {
 });
 app.post("/api/orders", async (req, res, next) => {
   try {
-    const { name, phone, items } = req.body || {};
+    const { name, phone, pickupTime, items } = req.body || {};
     if (
+      typeof pickupTime !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(pickupTime) ||
       typeof name !== "string" ||
       !name.trim() ||
       name.length > 60 ||
@@ -266,6 +267,7 @@ app.post("/api/orders", async (req, res, next) => {
         data: {
           name: name.trim(),
           phone: phone.trim(),
+          pickupTime,
           total: lines.reduce((s, x) => s + x.price * x.quantity, 0),
           items: { create: lines },
         },

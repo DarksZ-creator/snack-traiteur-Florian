@@ -16,6 +16,7 @@ model Meal {
 model Order {
   id String @id @default(cuid())
   name String
+  pickupTime String?
   phone String
   total Int
   createdAt DateTime @default(now())

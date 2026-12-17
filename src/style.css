@@ -691,3 +691,5 @@ main > * { flex-shrink: 0; }
 @media (min-width: 650px) {
   main { height: calc(100dvh - 48px); min-height: 0; }
 }
+header .status { white-space: normal; text-align: right; line-height: 1.05; font-size: 14px; }
+header .brand { white-space: nowrap; flex-shrink: 0; }

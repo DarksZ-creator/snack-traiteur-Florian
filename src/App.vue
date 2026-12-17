@@ -19,13 +19,15 @@ function toggleOption(option){run(async()=>{settings.value=await api("settings",
 
 const name = ref(""),
   phone = ref(""),
+  pickupTime = ref(""),
   password = ref(""),
   edit = ref({}),
   price = ref("");
 const busy = ref(false),
   error = ref(""),
   loaded = ref(false),
-  open = ref(false);
+  open = ref(false),
+  ordersOpen = ref(false);
 const admin = computed(() => ["orders", "meals"].includes(page.value));
 const lines = computed(() => meals.value.filter((m) => cart.value[m.id]));
 const count = computed(() =>
@@ -104,6 +106,7 @@ function send() {
       receipt.value = await api("orders", {
         name: name.value,
         phone: phone.value,
+        pickupTime: pickupTime.value,
         items,
       });
     } catch (e) {
@@ -114,6 +117,7 @@ function send() {
     tokens.value.push(receipt.value.accessToken); localStorage.setItem("orderTokens",JSON.stringify(tokens.value));
     cart.value = {};
     phone.value = "";
+    pickupTime.value = "";
     name.value = "";
     go("success");
   });
@@ -175,7 +179,8 @@ function save(m) {
 }
 function tick() {
   const h = Number(time(Date.now()).slice(0, 2));
-  open.value = (h >= 9 && h < 11) || (h >= 17 && h < 19);
+  open.value = (h >= 10 && h < 14) || (h >= 18 && h < 21);
+  ordersOpen.value = (h >= 9 && h < 11) || (h >= 17 && h < 19);
   if (page.value === "orders") showOrders();
 }
 let timer;
@@ -210,7 +215,7 @@ onUnmounted(() => clearInterval(timer));
         Gestion
       </button>
       <span v-else class="status" :class="{ open }">{{
-        open ? "Ouvert" : "Fermé"
+        open ? (ordersOpen ? "Ouvert" : "Sur place uniquement") : "Fermé"
       }}</span>
     </header>
     <div v-if="error" role="alert">
@@ -274,6 +279,7 @@ onUnmounted(() => clearInterval(timer));
       </section>
       <section class="receipt">
         <h2>Commande n° {{ number(receipt.id) }}</h2>
+        <p>Heure souhaitée · {{ receipt.pickupTime }}</p>
         <p v-for="item in receipt.items" :key="item.id" class="row">
           {{ item.quantity }} × {{ item.name }} · {{item.grain ? "avec" : "sans"}} grain · {{item.piment ? "avec" : "sans"}} piment
           <b>{{ euros(item.price * item.quantity) }}</b>
@@ -339,6 +345,7 @@ onUnmounted(() => clearInterval(timer));
             <p class="cash">
               <img src="./art/cash.svg" alt="" />Paiement en espèces uniquement
             </p>
+            <label>Heure souhaitée pour le repas<input v-model="pickupTime" type="time" required /></label>
             <h2 class="dashed">Mes coordonnées</h2>
             <label
               >Prénom<input
@@ -360,11 +367,11 @@ onUnmounted(() => clearInterval(timer));
             /></label>
           </div>
           <footer>
-            <button class="primary" :disabled="busy || !open">
-              {{ open ? "Envoyer ma commande" : "Commandes fermées" }}
+            <button class="primary" :disabled="busy || !ordersOpen">
+              {{ ordersOpen ? "Envoyer ma commande" : "Commandes fermées" }}
               <img src="./art/arrow.svg" alt="" />
             </button>
-            <p v-if="!open">
+            <p v-if="!ordersOpen">
               De 9 h à 11 h et de 17 h à 19 h, heure de La Réunion.
             </p>
           </footer>
@@ -387,6 +394,7 @@ onUnmounted(() => clearInterval(timer));
       <section v-if="page==='myorders'" class="tickets">
         <p v-if="!mine.length" class="empty">Aucune commande sur cet appareil.</p>
         <article class="ticket" v-for="order in mine" :key="order.id"><h2>Commande n° {{number(order.id)}}</h2>
+        <p v-if="order.pickupTime">Heure souhaitée · {{ order.pickupTime }}</p>
         <p>{{order.status==='accepted'?'Validée':order.status==='rejected'?'Refusée':'En attente'}}</p>
         <p v-if="order.message">{{order.message}}</p>
         <p v-for="item in order.items" :key="item.id">{{item.quantity}} × {{item.name}} · {{item.grain?'avec':'sans'}} grain · {{item.piment?'avec':'sans'}} piment</p>
@@ -411,6 +419,7 @@ onUnmounted(() => clearInterval(timer));
             <p>
               <img src="./art/phone.svg" alt="Téléphone" /> {{ order.phone }}
             </p>
+            <p v-if="order.pickupTime">Heure souhaitée · {{ order.pickupTime }}</p>
             <div class="dashed">
               <p v-for="item in order.items" :key="item.id">
                 {{ item.quantity }} × {{ item.name }} · {{item.grain ? "avec" : "sans"}} grain · {{item.piment ? "avec" : "sans"}} piment
