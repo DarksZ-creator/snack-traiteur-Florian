@@ -26,6 +26,7 @@
     "build": "vite build",
     "start": "node server/index.js",
     "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev"
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy"
   }
 }

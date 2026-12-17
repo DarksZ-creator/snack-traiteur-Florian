@@ -10,6 +10,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 if (!process.env.DATABASE_URL || !process.env.ADMIN_PASSWORD)
   throw new Error("DATABASE_URL et ADMIN_PASSWORD sont requis");
 const app = express();
+// Render termine la connexion HTTPS avant de transmettre la requête.
+if (process.env.RENDER === "true") app.set("trust proxy", 1);
 const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
