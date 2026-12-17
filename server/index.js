@@ -11,7 +11,8 @@ if (!process.env.DATABASE_URL || !process.env.ADMIN_PASSWORD)
   throw new Error("DATABASE_URL et ADMIN_PASSWORD sont requis");
 const app = express();
 // Render termine la connexion HTTPS avant de transmettre la requête.
-if (process.env.RENDER === "true") app.set("trust proxy", 1);
+const onRender = process.env.RENDER === "true";
+if (onRender) app.set("trust proxy", 1);
 const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
 });
@@ -22,7 +23,7 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         "upgrade-insecure-requests":
-          process.env.NODE_ENV === "production" ? [] : null,
+          onRender || process.env.NODE_ENV === "production" ? [] : null,
       },
     },
   }),
@@ -97,7 +98,7 @@ app.post("/api/login", async (req, res) => {
   sessions.set(token, Date.now() + 8 * 3600000);
   res.setHeader(
     "Set-Cookie",
-    `session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
+    `session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${onRender || process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
   );
   res.json({ ok: true });
 });
@@ -315,7 +316,7 @@ app.use((err, req, res, next) => {
   console.error(err.message);
   res.status(500).json({ error: "Le service est momentanément indisponible" });
 });
-app.listen(process.env.PORT || 3000, process.env.HOST || "127.0.0.1", () =>
+app.listen(process.env.PORT || 3000, onRender ? "0.0.0.0" : process.env.HOST || "127.0.0.1", () =>
   console.log("Serveur démarré"),
 );
 

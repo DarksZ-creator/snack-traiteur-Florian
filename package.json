@@ -23,10 +23,11 @@
     "dev": "concurrently -k \"npm:dev:client\" \"npm:dev:server\"",
     "dev:client": "vite",
     "dev:server": "node --watch server/index.js",
-    "build": "vite build",
+    "build": "npm run db:generate && vite build",
     "start": "node server/index.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy"
+    "db:deploy": "prisma migrate deploy",
+    "prestart": "node server/prestart.js"
   }
 }
