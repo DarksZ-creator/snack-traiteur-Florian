@@ -16,6 +16,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.0",
     "concurrently": "^9.0.0",
+    "playwright": "^1.66.0",
     "prisma": "^7.0.0",
     "vite": "^7.0.0"
   },
@@ -28,6 +29,12 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "prestart": "node server/prestart.js"
+    "prestart": "node server/prestart.js",
+    "test": "npm run test:api && npm run test:e2e",
+    "test:api": "node tests/security.cjs",
+    "test:e2e": "npm run build && node tests/user-journey.cjs"
+  },
+  "overrides": {
+    "effect": "3.22.6"
   }
 }

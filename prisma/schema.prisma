@@ -1,45 +1,47 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "postgresql"
 }
+
 model Meal {
-  id String @id @default(cuid())
-  name String
-  price Int
+  id        String  @id @default(cuid())
+  name      String
+  price     Int
   allergens String
-  photo String @default("")
+  photo     String  @default("")
   available Boolean @default(true)
-  enabled Boolean @default(true)
+  enabled   Boolean @default(true)
 }
+
 model Order {
-  id String @id @default(cuid())
-  name String
-  pickupTime String?
-  phone String
-  total Int
-  createdAt DateTime @default(now())
-  status String @default("pending")
-  message String @default("")
-  accessToken String? @default(uuid())
-  items OrderItem[]
+  id          String      @id @default(cuid())
+  name        String
+  pickupTime  String?
+  phone       String
+  total       Int
+  createdAt   DateTime    @default(now())
+  status      String      @default("pending")
+  message     String      @default("")
+  accessToken String?     @default(uuid())
+  items       OrderItem[]
 }
+
 model OrderItem {
-  id String @id @default(cuid())
-  orderId String
-  order Order @relation(fields: [orderId], references: [id])
-  name String
-  price Int
+  id       String  @id @default(cuid())
+  orderId  String
+  order    Order   @relation(fields: [orderId], references: [id])
+  name     String
+  price    Int
   quantity Int
-  piment Boolean @default(false)
-  grain Boolean @default(false)
+  piment   Boolean @default(false)
+  grain    Boolean @default(false)
 }
 
 model Settings {
-  id String @id @default("global")
+  id     String  @id @default("global")
   piment Boolean @default(true)
-  grain Boolean @default(true)
+  grain  Boolean @default(true)
 }
-
-
